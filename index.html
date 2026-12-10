@@ -4,266 +4,224 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>晨晞電腦｜分期試算總覽</title>
-
-<style>
-  /* 放大分期表格與外層容器 */
-  :is(div, section, article, main):has(table):not(:has(input)) {
-    width: 100% !important;
-    max-width: 1240px !important;
-    margin-inline: auto !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    box-sizing: border-box;
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=-JH-Rhk7JCXYDdq1skLoHFGgET8cmD0lbGsfuXX-NrpIz_UWvcSvt1DrJ463mrCVROoQ1HFvj443s4nl70c_7FKGXpVd75RVnP6SLbACWSWz13LBcgnxJvwlEJ6n4R7pe5I60jy2jsqyE1IWpWech23aboDoRSueCrumnV9nLWXE3axMc0g_w7-TLyvUJQsr9-L5cY92GPLlMnu6xVN6ZMDy-PSbol64KQPUde-R8M_bpcixPpbP12fCT6N7TvG4nGeyiqk6ewd-qOIuPkkMjVJnAUSBaM6JmHMeWbZX8Ce2CIJLsl-B-cygWhGxcVgd" charset="UTF-8"></script><style>
+  :root { color-scheme: light; --bg:#f2f5f8; --ink:#121820; --blue:#2563eb; --slate:#334155; --line:#e5eaf0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial,"Microsoft JhengHei","Noto Sans TC",sans-serif; line-height:1.35; }
+  .wrap { width:calc(100% - 40px); max-width:1540px; margin:0 auto; padding:12px 0 8px; }
+  .brand { display:flex; align-items:center; justify-content:space-between; gap:18px; background:#121212; color:#fff; border-radius:18px; padding:12px 20px; box-shadow:0 8px 22px #0002; }
+  .brand-left { display:flex; align-items:center; gap:16px; min-width:0; }
+  .brand-left img { display:block; width:174px; height:62px; object-fit:contain; border-radius:10px; background:#000; }
+  .brand-title { font-size:23px; font-weight:700; }
+  .brand-sub { margin-top:4px; color:#cbd5e1; font-size:14px; }
+  .brand-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+  button,input { font:inherit; }
+  button { cursor:pointer; border:0; transition:background .15s; white-space:nowrap; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid #93c5fd; outline-offset:2px; }
+  .btn { color:#fff; background:var(--blue); border-radius:10px; padding:10px 16px; font-size:16px; font-weight:600; }
+  .btn:hover { background:#1d4ed8; }
+  .btn.secondary { background:var(--slate); }
+  .btn.secondary:hover { background:#475569; }
+  .btn.ghost { background:transparent; border:1px solid #525252; }
+  .btn.ghost:hover { background:#303030; }
+  .input-area { display:flex; align-items:center; justify-content:center; gap:12px; margin:14px auto 6px; }
+  .input-area label { font-weight:700; font-size:21px; white-space:nowrap; }
+  .input-area input { width:340px; min-width:0; padding:8px 14px; border:1px solid #c4d0df; border-radius:10px; background:#fff; font-size:22px; }
+  .hint { text-align:center; margin:8px 0 12px; font-size:14px; color:#475569; }
+  .cards { width:100%; max-width:1240px; margin:0 auto; }
+  .card { border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 6px 22px #0f172a0d; }
+  .card-header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 20px; background:#eaf0f5; }
+  .card-header a { color:var(--ink); text-decoration:none; font-size:21px; font-weight:700; }
+  .card-header a:hover { text-decoration:underline; }
+  .card-header .btn { padding:8px 13px; font-size:15px; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; font-variant-numeric:tabular-nums; }
+  col.period { width:15%; } col.rate { width:19%; } col.total { width:25%; } col.month { width:25%; } col.copy { width:16%; }
+  th,td { text-align:center; border-bottom:1px solid var(--line); padding:7px 10px; white-space:nowrap; }
+  thead th { background:#f7f8fa; color:#334155; font-size:17px; font-weight:600; padding:8px 10px; }
+  tbody td { font-size:26px; font-weight:400; line-height:1.2; }
+  tbody tr.highlight { background:#fff7df; }
+  tbody tr:last-child td { border-bottom:0; }
+  .copy-btn { color:#fff; background:#0aa4de; border-radius:9px; font-size:15px; line-height:1.2; padding:8px 13px; font-weight:400; }
+  .copy-btn:hover { background:#0284c7; }
+  .note { text-align:right; color:#64748b; font-size:12px; margin:6px 4px 0; }
+  .signature-wrap { display:flex; align-items:center; justify-content:flex-end; gap:7px; max-width:1540px; width:calc(100% - 40px); margin:4px auto 8px; color:#64748b; font-size:10px; line-height:1.3; }
+  .signature-wrap img { width:54px; height:22px; object-fit:contain; border-radius:3px; }
+  .version { color:#64748b; }
+  .toast { position:fixed; z-index:10; left:50%; bottom:20px; transform:translate(-50%,12px); opacity:0; pointer-events:none; background:#1e293b; color:#fff; padding:10px 18px; border-radius:10px; transition:opacity .18s,transform .18s; max-width:90vw; text-align:center; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  /* 較矮的桌面視窗：保留全部七期，減少垂直空間。 */
+  @media (min-width:769px) and (max-height:760px) {
+    .wrap { padding-top:8px; padding-bottom:2px; }
+    .brand { padding:8px 16px; }
+    .brand-left img { height:48px; width:146px; }
+    .brand-title { font-size:20px; } .brand-sub { font-size:12px; margin-top:2px; }
+    .brand-actions .btn { padding:8px 12px; font-size:14px; }
+    .input-area { margin:8px auto 4px; }
+    .input-area input { padding:5px 12px; font-size:20px; }
+    .input-area .btn { padding:7px 14px; }
+    .hint { margin:5px 0 8px; font-size:13px; }
+    .card-header { padding:6px 16px; }
+    .card-header a { font-size:19px; }
+    .card-header .btn { padding:6px 12px; font-size:14px; }
+    thead th { padding:5px 8px; font-size:15px; }
+    tbody td { font-size:23px; padding:4px 8px; }
+    .copy-btn { font-size:14px; padding:5px 11px; }
+    .note { margin-top:4px; font-size:11px; }
+    .signature-wrap { margin-top:2px; margin-bottom:4px; }
   }
-
-  table {
-    width: 100% !important;
-  }
-
-  /* 取消期數及金額的粗體 */
-  table tbody tr,
-  table tbody td:not(:last-child),
-  table tbody td:not(:last-child) * {
-    font-weight: 400 !important;
-  }
-
-  /* 桌面版字體及欄位間距 */
-  @media (min-width: 1000px) {
-    table tbody td:not(:last-child) {
-      font-size: 32px !important;
-    }
-
-    table thead th {
-      font-size: 21px !important;
-    }
-
-    table td, table th {
-      padding: 14px 20px !important;
-    }
-  }
-
-  /* 手機版自適應 */
-  @media (max-width: 768px) {
-    table tbody td:not(:last-child) {
-      font-size: clamp(12px, 3.2vw, 20px) !important;
-    }
-
-    table td, table th {
-      padding: 10px 4px !important;
-    }
+  @media (max-width:768px) {
+    .wrap { width:calc(100% - 20px); padding-top:8px; }
+    .brand { flex-direction:column; align-items:stretch; padding:12px; gap:10px; }
+    .brand-left { gap:10px; }
+    .brand-left img { width:90px; height:44px; flex-shrink:0; }
+    .brand-title { font-size:18px; }
+    .brand-sub { font-size:12px; }
+    .brand-actions { justify-content:flex-end; gap:6px; }
+    .brand-actions .btn { font-size:12px; padding:7px 10px; }
+    .input-area { gap:6px; margin-top:10px; }
+    .input-area label { font-size:16px; }
+    .input-area input { flex:1; max-width:340px; font-size:18px; padding:7px 10px; }
+    .input-area .btn { font-size:15px; padding:8px 10px; }
+    .hint { font-size:12px; margin:6px 0 8px; }
+    .card-header { padding:9px 8px; gap:6px; }
+    .card-header a { font-size:clamp(12px,3.3vw,18px); }
+    .card-header .btn { font-size:clamp(11px,2.8vw,14px); padding:7px 6px; }
+    th,td { padding:7px 2px; }
+    thead th { font-size:clamp(11px,3vw,16px); padding:7px 2px; }
+    tbody td { font-size:clamp(11px,3.5vw,21px); }
+    .copy-btn { padding:6px 4px; font-size:clamp(10px,2.8vw,14px); }
+    .copy-icon { display:none; }
+    .note { text-align:center; font-size:11px; }
+    .signature-wrap { width:calc(100% - 20px); }
   }
 </style>
-
 </head>
 <body>
-<div class="wrap">
-
-  <!-- 你的品牌區（把 brand-logo.jpg 放在同資料夾即可顯示） -->
-  <div class="brand">
+<main class="wrap">
+  <header class="brand">
     <div class="brand-left">
       <img src="brand-logo.jpg" alt="晨晞電腦 Logo">
       <div>
         <div class="brand-title">晨晞電腦｜分期試算總覽</div>
-        <div class="brand-sub">輸入金額後，一次攤開各平台所有期數，並可一鍵複製報價</div>
+        <div class="brand-sub">輸入金額後，即可試算所有無卡分期期數，並一鍵複製報價</div>
       </div>
     </div>
     <div class="brand-actions">
-      <button class="btn secondary" onclick="copyAllQuotes()">📋 複製全部報價</button>
-      <button class="btn ghost" onclick="scrollToTop()">⬆️ 回到上方</button>
+      <button class="btn secondary" type="button" id="copyAll">📋 複製全部報價</button>
+      <button class="btn ghost" type="button" id="toTop">⬆️ 回到上方</button>
     </div>
-  </div>
-
-  <div class="input-area">
-    <span style="font-weight:800;">金額：</span>
-    <input type="number" id="price" placeholder="輸入金額（例如 30000）">
-    <button class="btn" onclick="calculate()">計算</button>
-  </div>
-  <div class="hint">提示：6 / 12 / 24 期已特別標示，右側按 📋 可直接複製該期報價文字。</div>
-
-  <div class="cards" id="output"></div>
-
-</div>
-
-<div class="toast" id="toast">已複製</div>
-
-<script>
-const data = {
-  "銀角無卡分期": {
-    link: "https://www.ezfund.com.tw/EC0card/Home/Login?url=/EC0card",
-    rates: {
-      6: 0.0425,
-      9: 0.06,
-      12: 0.075,
-      18: 0.11,
-      24: 0.14,
-      30: 0.17,
-      36: 0.20
-    }
-  }
-};
-
-function fmt(n){
-  // 四捨五入 + 千分位
-  const v = Math.round(Number(n));
-  return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
-function fmtRate(r){
-  // 顯示百分比，最多兩位小數（4.25% 這種）
-  return (r * 100).toFixed(2).replace(/\.00$/, "") + "%";
-}
-function periodLabel(p){
-  return (Number(p) === 1) ? "一次付清" : `${p}期`;
-}
-
-function showToast(msg="已複製"){
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(()=>t.classList.remove("show"), 1200);
-}
-
-async function copyText(text){
-  try{
-    await navigator.clipboard.writeText(text);
-    showToast("✅ 已複製到剪貼簿");
-  }catch(e){
-    // fallback
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-    showToast("✅ 已複製到剪貼簿");
-  }
-}
-
-function buildRowQuote({price, platform, period, rate, total, per}){
-  const pLabel = periodLabel(period);
-  // 你可以自由改成你門市習慣的文字格式
-  return [
-    `【晨晞電腦 分期報價】`,
-    `平台：${platform}`,
-    `方案：${pLabel}（手續費 ${fmtRate(rate)}）`,
-    `原價：$${fmt(price)}`,
-    `分期總價：$${fmt(total)}`,
-    `每期：約 $${fmt(per)}`,
-  ].join("\n");
-}
-
-function buildPlatformQuote({price, platform, rates}){
-  let lines = [];
-  lines.push(`【晨晞電腦 分期報價】`);
-  lines.push(`平台：${platform}`);
-  lines.push(`原價：$${fmt(price)}`);
-  lines.push(`----------------------`);
-  for (const period in rates){
-    const rate = rates[period];
-    const total = price * (1 + rate);
-    const per = (Number(period) === 1) ? total : total / Number(period);
-    lines.push(`${periodLabel(period)}｜手續費 ${fmtRate(rate)}｜總價 $${fmt(total)}｜每期 $${fmt(per)}`);
-  }
-  return lines.join("\n");
-}
-
-function calculate(){
-  const price = Number(document.getElementById("price").value);
-  if (!price || price <= 0){
-    showToast("請先輸入金額");
-    return;
-  }
-
-  let html = "";
-
-  for (const platform in data){
-    const { link, rates } = data[platform];
-
-    html += `
-      <div class="card">
-        <div class="card-header">
-          <a href="${link}" target="_blank">🔗 ${platform}（點我登入）</a>
-          <div class="small-actions">
-            <button class="btn secondary" onclick="copyPlatform('${platform}')">📋 複製平台報價</button>
-          </div>
-        </div>
-
-        <table>
-          <tr>
-            <th>期數</th>
-            <th>手續費</th>
-            <th>總價</th>
-            <th>每期</th>
-            <th>複製</th>
-          </tr>
-    `;
-
-    for (const period in rates){
-      const rate = rates[period];
-      const total = price * (1 + rate);
-      const per = (Number(period) === 1) ? total : total / Number(period);
-      const highlight = [6,12,24].includes(Number(period)) ? "highlight" : "";
-
-      const quote = buildRowQuote({ price, platform, period, rate, total, per })
-        .replaceAll("\n", "\\n")
-        .replaceAll("'", "\\'");
-
-      html += `
-        <tr class="${highlight}">
-          <td>${periodLabel(period)}</td>
-          <td>${fmtRate(rate)}</td>
-          <td>$${fmt(total)}</td>
-          <td>$${fmt(per)}</td>
-          <td>
-            <button class="copy-btn" onclick="copyText('${quote}')">📋 複製</button>
-          </td>
-        </tr>
-      `;
-    }
-
-    html += `
-        </table>
+  </header>
+  <form class="input-area" id="priceForm" novalidate>
+    <label for="price">金額：</label>
+    <input type="number" id="price" min="1" step="1" inputmode="numeric" placeholder="輸入金額（例如 30000）">
+    <button class="btn" type="submit">計算</button>
+  </form>
+  <div class="hint">提示：6 / 12 / 24 期以淡黃色標示，右側按 📋 可直接複製該期報價文字。</div>
+  <section class="cards" id="output" aria-label="銀角無卡分期報價">
+    <div class="card">
+      <div class="card-header">
+        <a href="https://www.ezfund.com.tw/EC0card/Home/Login?url=/EC0card" target="_blank" rel="noopener noreferrer">🔗 銀角無卡分期（點我登入）</a>
+        <button class="btn secondary" type="button" id="copyPlatform">📋 複製平台報價</button>
       </div>
-    `;
-  }
-
-  document.getElementById("output").innerHTML = html;
-}
-
-function copyPlatform(platform){
-  const price = Number(document.getElementById("price").value);
-  if (!price || price <= 0){
-    showToast("請先輸入金額");
-    return;
-  }
-  const text = buildPlatformQuote({ price, platform, rates: data[platform].rates });
-  copyText(text);
-}
-
-function copyAllQuotes(){
-  const price = Number(document.getElementById("price").value);
-  if (!price || price <= 0){
-    showToast("請先輸入金額");
-    return;
-  }
-  let blocks = [];
-  for (const platform in data){
-    blocks.push(buildPlatformQuote({ price, platform, rates: data[platform].rates }));
-    blocks.push(""); // 空行分隔
-  }
-  copyText(blocks.join("\n"));
-}
-
-function scrollToTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
-</script>
-
-<div class="signature-wrap">
+      <table aria-label="銀角無卡分期試算表">
+        <colgroup><col class="period"><col class="rate"><col class="total"><col class="month"><col class="copy"></colgroup>
+        <thead><tr><th scope="col">期數</th><th scope="col">手續費</th><th scope="col">總價</th><th scope="col">每期</th><th scope="col">複製</th></tr></thead>
+        <tbody id="quoteRows"></tbody>
+      </table>
+    </div>
+    <div class="note">每期金額為四捨五入試算，實際繳款金額依平台核定為準。</div>
+  </section>
+</main>
+<footer class="signature-wrap">
   <img src="brand-logo.jpg" alt="晨晞電腦 Logo">
-  <div class="signature-text">
-    晨晞電腦_熊專業國際資訊有限公司
- ©<br>
-    規格透明，價格清楚<br>
-    <span class="version">v1.0.0</span>
-  </div>
-</div>
+  <div class="signature-text">晨晞電腦_熊專業國際資訊有限公司 ©<br>規格透明，價格清楚<br><span class="version">v1.1.0</span></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const platform = "銀角無卡分期";
+const rates = { 6:0.0425, 9:0.06, 12:0.075, 18:0.11, 24:0.14, 30:0.17, 36:0.20 };
+const priceInput = document.getElementById("price");
+const rows = document.getElementById("quoteRows");
+let currentPrice = null;
+let toastTimer;
+function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+function fmtRate(r) { return (r * 100).toFixed(2).replace(/\.00$/, "") + "%"; }
+function values(price, period) { const rate = rates[period]; const total = price * (1 + rate); return { rate, total, per:total / Number(period) }; }
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1400);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch (err) { /* handle below */ }
+    ta.remove();
+    if (!copied) { showToast("複製失敗，請確認瀏覽器剪貼簿權限"); return; }
+  }
+  showToast("✅ 已複製到剪貼簿");
+}
+function render(price) {
+  currentPrice = price;
+  rows.innerHTML = "";
+  for (const period of Object.keys(rates)) {
+    const {rate,total,per} = values(price ?? 0, period);
+    const tr = document.createElement("tr");
+    if ([6,12,24].includes(Number(period))) tr.className = "highlight";
+    for (const text of [`${period}期`,fmtRate(rate),price === null ? "—" : `$${fmt(total)}`,price === null ? "—" : `$${fmt(per)}`]) {
+      const td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
+    }
+    const td = document.createElement("td");
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "copy-btn";
+    btn.innerHTML = '<span class="copy-icon">📋 </span>複製';
+    btn.setAttribute("aria-label",`複製 ${period} 期報價`);
+    btn.addEventListener("click",() => copyRow(period)); td.appendChild(btn); tr.appendChild(td); rows.appendChild(tr);
+  }
+}
+function calculate(notify = true) {
+  const price = Number(priceInput.value);
+  if (!Number.isSafeInteger(price) || price <= 0) {
+    render(null);
+    if (notify) showToast("請先輸入有效的正整數金額");
+    return false;
+  }
+  render(price); return true;
+}
+function ensurePrice() {
+  if (currentPrice !== Number(priceInput.value) || currentPrice === null) return calculate();
+  return true;
+}
+function copyRow(period) {
+  if (!ensurePrice()) return;
+  const {rate,total,per} = values(currentPrice,period);
+  copyText([
+    "【晨晞電腦 分期報價】",
+    `平台：${platform}`,
+    `方案：${period}期（手續費 ${fmtRate(rate)}）`,
+    `原價：$${fmt(currentPrice)}`,
+    `分期總價：$${fmt(total)}`,
+    `每期：約 $${fmt(per)}`
+  ].join("\n"));
+}
+function copyPlatformQuote() {
+  if (!ensurePrice()) return;
+  const lines = ["【晨晞電腦 分期報價】",`平台：${platform}`,`原價：$${fmt(currentPrice)}`,"----------------------"];
+  for (const period of Object.keys(rates)) {
+    const {rate,total,per} = values(currentPrice,period);
+    lines.push(`${period}期｜手續費 ${fmtRate(rate)}｜總價 $${fmt(total)}｜每期 $${fmt(per)}`);
+  }
+  copyText(lines.join("\n"));
+}
+document.getElementById("priceForm").addEventListener("submit",e=>{ e.preventDefault(); calculate(); });
+priceInput.addEventListener("input",()=>calculate(false));
+document.getElementById("copyPlatform").addEventListener("click",copyPlatformQuote);
+document.getElementById("copyAll").addEventListener("click",copyPlatformQuote);
+document.getElementById("toTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+render(null);
+</script>
 </body>
 </html>
-
